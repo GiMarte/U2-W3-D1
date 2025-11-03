@@ -36,15 +36,12 @@ form.addEventListener("submit", (e) => {
   const ownName = ownNameInput.value;
   const petType = petTypeInput.value;
   const breedType = breedTypeInput.value;
-  const pet = new Pet(petName, ownName, petType, breedType);
-  petCollection.push(pet);
   const alreadyExist = petCollection.some(
     (pet) => pet.ownerName.toLowerCase() === ownName.toLowerCase()
   );
-  if (alreadyExist) {
-    console.log(`Il propietario ${ownName} e' gia presente nella lista!`);
-  }
-  console.log(petCollection);
+  const pet = new Pet(petName, ownName, petType, breedType);
+  petCollection.push(pet);
+  console.log(petCollection, alreadyExist);
   form.reset();
 });
 
